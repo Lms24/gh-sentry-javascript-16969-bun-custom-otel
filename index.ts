@@ -1,4 +1,4 @@
-import "./instrument.ts";
+// import "./instrument.ts";
 
 console.log("Hello via Bun!");
 

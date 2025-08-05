@@ -29,7 +29,7 @@ const _sentryClient = Sentry.init({
   environment: config.NODE_ENV,
   //   defaultIntegrations: false,
   //   integrations: [Sentry.httpIntegration({ spans: false })],
-  //   skipOpenTelemetrySetup: true,
+  skipOpenTelemetrySetup: true,
   integrations: (ints) =>
     ints
       .filter((i) => i.name !== "Http" && i.name !== "BunServer")
@@ -51,8 +51,6 @@ const _sentryClient = Sentry.init({
 });
 
 const instrumentations = getNodeAutoInstrumentations();
-
-console.log("xx", instrumentations);
 
 const sdk = new NodeSDK({
   spanProcessors: [
